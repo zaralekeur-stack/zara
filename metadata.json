@@ -1,0 +1,6 @@
+{
+  "name": "Water Efficiency Grading Workbench",
+  "description": "Step-by-step SANS 10400 and DWS climate-adjusted water efficiency grading calculator and portfolio workbench.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

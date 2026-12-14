@@ -1,0 +1,116 @@
+WATER EFFICIENCY GRADING MODEL — STEP-BY-STEP WORKBOOK,,,,,,,,,,,,
+"Every calculation is broken into separate, one-step columns so you can click each cell and follow the math easily.",,,,,,,,,,,,
+,,,,,,,,REGULATIONS & STANDARDS CONTROL TABLE (EDIT HERE TO UPDATE ALL CALCULATIONS),,,,
+SANS 10400 Occupancy Class,Base Reference (WEI_base),Zone W1,Zone W2,Zone W3,Zone W4,Zone W5,,SANS 10400 Occupancy Class,Activity Unit,"Base Standard
+(WEI_base)","Standard Reference /
+Regulation Source",
+G1-office (maxwell),85.0,89.3,85.0,76.5,72.3,63.8,,D1/D2 - Industrial & Processing,L/m²/day,15.0,SANS 10252-1 / NCPC-SA,
+A1-assembly(padel courts),85.0,89.3,85.0,76.5,72.3,63.8,,H1/H3 - Hotels & Multi-Unit Residential,L/person/day,85.0,SANS 10252-1 / Water Wise,
+D2-industrial sites (deli spice ),15.0,15.8,15.0,13.5,12.8,11.3,,"A1/A2 - Entertainment, Assembly & Sports",L/court/day,85.0,SANS 10400-A / PUB WEI,
+,,,,,,,,G1 - Offices,L/staff/day,85.0,SANS 10400-G / PUB WEI,
+PART A: HOW F_zone IS CALCULATED (ONE STEP PER ROW),,,,,,,,F1/F2 - Retail & Shops,L/m²/day,50.0,SANS 10400-F / PUB WEI,
+Step,Simple Formula,Zone W1,Zone W2,Zone W3,Zone W4,Zone W5,,E1/E2 - Healthcare & Hospitals,L/bed/day,250.0,SANS 10400-E / DWS,
+Representative Hub (DWS System),DWS Oct 2026 Dam Map,Durban (Umgeni),Mbombela (Croc. East),Joburg (IVRS),Stellenbosch/CT (WCWSS),Kimberley (ORS),,,,,,
+1. Regional Rainfall MAP (mm/yr),Input (SAWS / WRC),1 009,750,675,638,414,,Municipal Restriction Tier,Restriction Cut (R_rest),Regulatory Basis,,
+2. Reference Rainfall (mm/yr),Input (750 mm/yr standard),750,750,750,750,750,,No Restriction (0% Baseline),0%,Normal DWS Licence,,
+3. Raw Ratio (MAP ÷ 750),1.345333333,1.35,1.00,0.90,0.85,0.55,,Level 1 / Bulk Curtailment (7% Cut),7%,DWS / Rand Water Bulk Cap,,
+4. Bounded F_zone [0.75 to 1.05],1.05,1.05,1.00,0.90,0.85,0.75,,Level 2 / Commercial Cut (10% Cut),10%,Municipal Level 2 By-Law,,
+,,,,,,,,Level 3 / Severe Drought (20% Cut),20%,Municipal Level 3 By-Law,,
+,,,,,,,,,,,,
+Site / Building Name,Occupancy Class,Activity Driver Count,Activity Unit,Actual Total Usage (L/day),"Actual Usage
+(Actual WEI Input)",,,,,,,
+Deli Spices (Stellenbosch 20% Cut),D1/D2 - Industrial & Processing,1 400,L/m²/day,21 531.2,15.4,,,,,,,
+Maxwell Residential (Feb–Sep Baseline),H1/H3 - Hotels & Multi-Unit Residential,100,L/person/day,51 550.5,515.5,,,,,,,
+Padel Courts (89-Day Audit),"A1/A2 - Entertainment, Assembly & Sports",48,L/court/day,745.9,15.5,,,,,,,
+,,,,,,,,,,,,
+PART B: STEP-BY-STEP SITE CALCULATION (ONE OPERATION PER COLUMN),,,,,,,,,,,,
+Yellow cells (Cols A–E) are inputs. Each column (F through K) performs just ONE small step.,,,,,,,,,,,,
+"Site Name
+(Input)","Standard Base
+(WEI_base Input)","Zone Factor
+(F_zone Input)","Restriction Cut
+(R_rest Input)","Actual Usage
+(Actual WEI Input)","Step 1: Climate Target
+(= Base × F_zone)","Step 2: Multiplier
+(= 1 - R_rest)","Step 3: Final WEI_ref
+(= Step 1 × Step 2)","Step 4: Ratio (R)
+(= Actual ÷ WEI_ref)","Step 5: % Diff
+(= Ratio - 1)","Step 6: Grade
+(A–G Rating)",,
+Deli Spices (Stellenbosch 7% Cut of bulk),15.0,0.85,7%,15.4,12.8,0.93,11.9,1.30,+30%,E,,
+Padel Courts (Zone W4),85.0,0.85,10%,15.5,72.3,0.90,65.1,0.24,-76%,A,,
+Maxwell (Zone W4 Baseline),85.0,0.85,0%,515.5,72.3,1.00,72.3,7.13,+613%,G,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+A1-assembly,,,,,,,,,,,,
+Site / Building Name (Dummy Input),"Activity Driver Count
+(Courts / Seats)","Activity Unit
+(Auto from Table)","Actual Total Usage
+(L/day Input)","Actual WEI
+(= L/day ÷ Count)","DWS Climate Zone
+(Dropdown)","Restriction Tier
+(Dropdown)",,,,,,
+Dummy Assembly A — Indoor Sports Arena,32,L/court/day,1 850.0,57.8,Zone W3,Level 1 / Bulk Curtailment (7% Cut),,,,,,
+Dummy Assembly B — Community Tennis & Padel Club,18,L/court/day,920.0,51.1,Zone W4,Level 2 / Commercial Cut (10% Cut),,,,,,
+Dummy Assembly C — Convention & Exhibition Hall,60,L/court/day,5 400.0,90.0,Zone W1,No Restriction (0% Baseline),,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+G1-office ,,,,,,,,,,,,
+Site / Building Name (Dummy Input),"Activity Driver Count
+(Full-Time Staff)","Activity Unit
+(Auto from Table)","Actual Total Usage
+(L/day Input)","Actual WEI
+(= L/day ÷ Count)","DWS Climate Zone
+(Dropdown)","Restriction Tier
+(Dropdown)",,,,,,
+Dummy Office A — Sandton Corporate Hub,240,L/staff/day,14 800.0,61.7,Zone W3,Level 1 / Bulk Curtailment (7% Cut),,,,,,
+Dummy Office B — Stellenbosch Tech Park,120,L/staff/day,8 400.0,70.0,Zone W4,Level 2 / Commercial Cut (10% Cut),,,,,,
+Dummy Office C — Umhlanga Coastal Offices,310,L/staff/day,29 500.0,95.2,Zone W1,No Restriction (0% Baseline),,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+D2-industrial sites ,,,,,,,,,,,,
+Site / Building Name (Dummy Input),"Activity Driver Count
+(Floor Area m²)","Activity Unit
+(Auto from Table)","Actual Total Usage
+(L/day Input)","Actual WEI
+(= L/day ÷ Count)","DWS Climate Zone
+(Dropdown)","Restriction Tier
+(Dropdown)",,,,,,
+Dummy Industrial A — Midrand Bottling & Packaging,1 200,L/m²/day,12 900.0,10.8,Zone W3,Level 1 / Bulk Curtailment (7% Cut),,,,,,
+Dummy Industrial B — Paarl Agro-Processing Plant,1 500,L/m²/day,24 600.0,16.4,Zone W4,Level 3 / Severe Drought (20% Cut),,,,,,
+Dummy Industrial C — Kimberley Mineral Workshop,800,L/m²/day,6 100.0,7.6,Zone W5,No Restriction (0% Baseline),,,,,,
+,,,,,,,,,,,,
+,,,,,,,,,,,,
+PART C: AUTOMATED A–G GRADING FOR DUMMY SITES (LINKED TO REGULATIONS TABLE),,,,,,,,,,,,
+Change any standard in I5:K10 or restriction in I13:J16 above—every grade below recalculates automatically.,,,,,,,,,,,,
+"Site Name
+(Linked)","Base Standard
+(From Table)","Zone Factor
+(From Zone)","Restriction Cut
+(From Table)","Actual WEI
+(From Input)","Step 1: Climate Target
+(= Base × F_zone)","Step 2: Multiplier
+(= 1 - R_rest)","Step 3: Final WEI_ref
+(= Step 1 × Step 2)","Step 4: Ratio (R)
+(= Actual ÷ WEI_ref)","Step 5: % Diff
+(= Ratio - 1)","Step 6: Grade
+(A–G Rating)",,
+Dummy Assembly A — Indoor Sports Arena,85.0,0.90,7%,57.8,76.5,0.93,71.1,0.81,-18.7%,B,,
+Dummy Assembly B — Community Tennis & Padel Club,85.0,0.85,10%,51.1,72.3,0.90,65.1,0.79,-21.5%,B,,
+Dummy Assembly C — Convention & Exhibition Hall,85.0,1.05,0%,90.0,89.3,1.00,89.3,1.01,+0.8%,D,,
+Dummy Office A — Sandton Corporate Hub,85.0,0.90,7%,61.7,76.5,0.93,71.1,0.87,-13.3%,C,,
+Dummy Office B — Stellenbosch Tech Park,85.0,0.85,10%,70.0,72.3,0.90,65.1,1.08,+7.6%,D,,
+Dummy Office C — Umhlanga Coastal Offices,85.0,1.05,0%,95.2,89.3,1.00,89.3,1.07,+6.6%,D,,
+Dummy Industrial A — Midrand Bottling & Packaging,15.0,0.90,7%,10.8,13.5,0.93,12.6,0.86,-14.4%,C,,
+Dummy Industrial B — Paarl Agro-Processing Plant,15.0,0.85,20%,16.4,12.8,0.80,10.2,1.61,+60.7%,G,,
+Dummy Industrial C — Kimberley Mineral Workshop,15.0,0.75,0%,7.6,11.3,1.00,11.3,0.68,-32.2%,A,,
